@@ -4,3 +4,8 @@ node_modules
 .env.local
 
 .vercel
+
+# cloudflare
+/.open-next/
+/.wrangler/
+.dev.vars

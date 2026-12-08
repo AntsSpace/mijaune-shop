@@ -1,7 +1,7 @@
 "use client";
 import { products } from "@/lib/products";
 import { useCart } from "@/lib/cart";
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
@@ -9,8 +9,9 @@ import { useState } from "react";
 const MAX_BOX_H = 76; // px — tallest illustration (A2)
 const LONGEST_CM = 59; // A2 long edge
 
-export default function ProductPage({ params }: { params: { slug: string } }) {
-  const product = products.find(p => p.slug === params.slug);
+export default function ProductPage() {
+  const { slug } = useParams<{ slug: string }>();
+  const product = products.find(p => p.slug === slug);
   if (!product) notFound();
 
   const { add } = useCart();
